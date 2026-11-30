@@ -44,32 +44,60 @@ img{max-width:100%;display:block}
 .skip:focus{left:12px;top:12px;z-index:100;background:#fff;color:var(--blue);padding:8px 14px;border-radius:10px;font-weight:700}
 netlify-drawer,#netlify-drawer,[data-netlify-deploy-id]>iframe,iframe[src*="netlify-drawer"],iframe[title*="Netlify"]{display:none!important}
 
-/* ================= HEADER RESPONSIVE CHO MỌI THIẾT BỊ ================= */
+/* ================= HEADER RESPONSIVE CHO MỌI THIẾT BỊ =================
+   Ảnh header luôn hiển thị trọn vẹn theo đúng tỉ lệ gốc (không cắt xén chữ/logo).
+   Mỗi nhóm thiết bị nhận một ảnh có bố cục phù hợp (xem <picture> trong index.html):
+   - Điện thoại dọc (< 576px): ảnh 768×360
+   - Điện thoại lớn / tablet dọc (576–899px): ảnh 1080×450
+   - Tablet ngang, laptop, MacBook, màn hình lớn (>= 900px) và điện thoại xoay ngang: ảnh 1440/2560 ngang */
 .hdr{
   position:relative;
   width:100%;
-  aspect-ratio: 1440 / 371;
-  max-height: 360px;
-  background:#033ac4;
+  background:#0538b8;
   border-bottom:4px solid var(--gold);
   box-shadow:0 6px 20px rgba(5,40,140,.28);
   overflow:hidden;
+  /* tránh tai thỏ / camera khi xoay ngang trên iPhone */
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px);
+}
+.hdr-pic{display:block;position:relative;z-index:1}
+.hdr-pic img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:none;
+  margin:0 auto;
 }
 
-.hdr-pic, .hdr-pic img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-@media (max-width: 599px) {
-  .hdr {
-    aspect-ratio: 16 / 9;
-    max-height: 220px;
+/* Máy tính, laptop, MacBook, iPad ngang (>= 900px): header gọn hơn.
+   Chiều cao được giới hạn theo độ rộng màn hình; ảnh vẫn hiện trọn vẹn (không cắt),
+   căn giữa, hai bên lấp bằng nền mờ của chính ảnh header. */
+@media (min-width:900px){
+  .hdr{border-bottom-width:3px;box-shadow:0 4px 14px rgba(5,40,140,.22)}
+  .hdr::before{
+    content:"";
+    position:absolute;
+    inset:-30px;
+    background:url('../images/hdr-1440.webp') center / cover no-repeat;
+    filter:blur(24px) saturate(1.1);
+    opacity:.9;
   }
+  .hdr-pic img{
+    width:auto;
+    max-width:100%;
+    max-height:clamp(170px, 14vw, 270px);
+    box-shadow:0 0 32px rgba(0,20,90,.3);
+  }
+}
+/* Laptop, MacBook, màn hình máy tính (>= 1200px): ảnh bìa 2560×440 phủ kín chiều ngang.
+   Chỉ màn hình rất rộng (2K, 4K) mới giới hạn chiều cao và lấp hai bên bằng nền mờ. */
+@media (min-width:1200px){
+  .hdr::before{background-image:url('../images/hdr-cover-1440.webp')}
+  .hdr-pic img{width:100%;max-height:340px;object-fit:contain;box-shadow:none}
+}
+@media (min-width:2200px){
+  .hdr-pic img{width:auto;box-shadow:0 0 32px rgba(0,20,90,.3)}
 }
 
 /* ================= MAIN & GRID ================= */
@@ -551,8 +579,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 }
 
 @media (max-height:500px) and (orientation:landscape) and (max-width:899px){
-  .hdr{aspect-ratio: 2560 / 661; max-height: 200px;}
   body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
   nav.sidebar a{flex-direction:row;gap:6px;min-height:38px;font-size:.72rem}
   nav.sidebar a .nav-ic{font-size:1rem}
+}
+
+/* ================= GIAO DIỆN MÁY TÍNH GỌN HƠN (>= 900px) ================= */
+@media (min-width:900px){
+  main{max-width:1060px;padding:20px 26px 18px}
+  .grid{gap:14px}
+  .tile{padding:14px;border-radius:16px}
+  a.tile.h{gap:12px;padding:14px 34px 14px 14px}
+  a.tile.h::after{right:14px;font-size:1.5rem}
+  .tile .ic{width:42px;height:42px;font-size:1.25rem;border-radius:12px}
+  .tile b{font-size:.93rem}
+  .tile .s{font-size:.8rem}
+  a.tile.hero{padding:14px 36px 14px 14px}
+  a.tile.hero .ic{width:44px;height:44px;font-size:1.35rem}
+  a.tile.hero b{font-size:1.02rem}
+  a.tile.hero .s{font-size:.82rem}
+  a.tile.hero::after{right:15px;font-size:1.6rem}
+  .cal{padding:13px 14px;column-gap:14px;row-gap:4px}
+  .cal .box{width:76px}
+  .cal .d{font-size:1.95rem}
+  .cal .info{font-size:.8rem}
+  .reg .row,.contact .row{margin-top:10px;gap:8px}
+  .contact .ic{width:34px;height:34px;font-size:1.05rem}
+  .btn{min-height:38px;padding:7px 14px;font-size:.82rem;border-radius:11px}
+  h2{font-size:1.32rem;margin:0 0 12px}
+  .note{padding:10px 14px;font-size:.84rem;margin-bottom:14px}
+  .bar{gap:8px;margin-bottom:14px}
+  input[type=search]{min-height:42px;font-size:.9rem;border-radius:12px}
+  .chip{min-height:34px;padding:4px 12px;font-size:.8rem}
+  .cards{gap:12px}
+  .item{padding:14px 16px;border-radius:14px}
+  .item h3{font-size:.97rem}
+  .item .meta{font-size:.8rem}
+  .item p{font-size:.86rem}
+  footer{margin:22px 0 6px}
 }
