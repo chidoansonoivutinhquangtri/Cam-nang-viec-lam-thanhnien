@@ -139,13 +139,13 @@ function cal(){
  return lk?`<a class="tile cal ${st}" href="${esc(lk)}" target="_blank" rel="noopener">${body}</a>`:`<div class="tile cal ${st}">${body}</div>`}
 
 function home(){
- const n=k=>(DATA[k]||[]).length,act=k=>(DATA[k]||[]).filter(x=>!expired(x)).length;
+ const n=k=>(DATA[k]||[]).length;
  const t=(h,i,s,c="")=>`<a class="tile h ${c}" href="#${h}"><div class="ic">${i}</div><div><b>${esc(T(h))}</b><span class="s">${s}</span></div></a>`;
  const C=cal(),L=k=>esc(U(CFG[k])||"#");
  return `<div class="grid">
- ${t("jobs","💼",act("jobs")+" tin đang tuyển","hero"+(C?" w2":""))}
+ ${t("jobs","💼",n("jobs")+" tin tuyển dụng","hero"+(C?" w2":""))}
  ${C}
- ${t("abroad","🌏","Đài Loan, Nhật, Hàn, Đức · "+act("abroad")+" đơn","c1")}
+ ${t("abroad","🌏","Đài Loan, Nhật, Hàn, Đức · "+n("abroad")+" đơn","c1")}
  ${t("training","🎓",n("training")+" khóa học đào tạo","c2")}
  ${t("policies","📋",n("policies")+" chính sách hỗ trợ","c3")}
  ${t("docs","📄",n("docs")+" văn bản, biểu mẫu","c4")}
@@ -175,15 +175,16 @@ function list(p){
   out+=opts.map(o=>`<button class="chip" data-f="${esc(o)}" aria-pressed="${o===filter}">${esc(o)}</button>`).join("")}
  out+="</div>";
  let r=rows;
- if(p==="jobs"||p==="abroad")r=r.filter(x=>!expired(x));
+ /* Hiện đủ mọi tin trong bảng tính; tin quá hạn nộp vẫn hiện nhưng xếp sau và gắn nhãn "Đã hết hạn nộp" */
  if(p==="jobs")r=[...r].sort((a,b)=>(parseD(b.ngay_dang)||0)-(parseD(a.ngay_dang)||0));
+ if(p==="jobs"||p==="abroad")r=[...r.filter(x=>!expired(x)),...r.filter(expired)];
  if(filt)r=r.filter(x=>filter==="Tất cả"||x[f]===filter);
  const keys={jobs:["tieu_de","don_vi","dia_diem","mo_ta","trinh_do"],abroad:["ten_don_hang","nganh_nghe","doanh_nghiep","mo_ta"],training:[ ucap="ten_khoa","co_so","mo_ta","dia_diem"],policies:["tieu_de","doi_tuong","noi_dung","nhom","dieu_kien","ho_so"],docs:["ten","loai","so_hieu","tom_tat"]}[p];
  r=ready(r,keys);
  if(!r.length)return out+`<div class="empty">Chưa có nội dung phù hợp. Hãy thử từ khóa khác.</div>`;
  const card={
-  jobs:x=>`<div class="item">${isNew(x.ngay_dang)?'<span class="badge new">Mới</span>':""}<h3>${esc(x.tieu_de)}</h3>${meta([x.don_vi,x.dia_diem,x.muc_luong,x.so_luong&&"SL: "+x.so_luong,x.han_nop&&"Hạn nộp: "+x.han_nop])}${line("Yêu cầu",x.trinh_do)}${line("Liên hệ",x.lien_he)}${x.mo_ta?`<p class="pl">${esc(x.mo_ta)}</p>`:""}${x.ngay_dang?`<div class="meta" style="margin-top:6px">Đăng ngày ${esc(x.ngay_dang)}</div>`:""}${btn(x.link,"Xem chi tiết")}</div>`,
-  abroad:x=>`<div class="item"><span class="badge">${esc(x.thi_truong)}</span><h3>${esc(x.ten_don_hang)}</h3>${meta([x.nganh_nghe,x.so_luong&&"SL: "+x.so_luong,x.gioi_tinh,x.do_tuoi&&"Tuổi: "+x.do_tuoi,x.dia_diem_lam_viec])}${line("Thu nhập",x.muc_luong)}${line("Chi phí dự kiến",x.chi_phi)}${line("Doanh nghiệp",x.doanh_nghiep)}${line("Hạn đăng ký",x.han_nop)}${x.mo_ta?`<p>${esc(x.mo_ta)}</p>`:""}${btn(x.link,"Xem chi tiết / đăng ký")}</div>`,
+  jobs:x=>`<div class="item${expired(x)?" exp":""}">${expired(x)?'<span class="badge exp">Đã hết hạn nộp</span>':isNew(x.ngay_dang)?'<span class="badge new">Mới</span>':""}<h3>${esc(x.tieu_de)}</h3>${meta([x.don_vi,x.dia_diem,x.muc_luong,x.so_luong&&"SL: "+x.so_luong,x.han_nop&&"Hạn nộp: "+x.han_nop])}${line("Yêu cầu",x.trinh_do)}${line("Liên hệ",x.lien_he)}${x.mo_ta?`<p class="pl">${esc(x.mo_ta)}</p>`:""}${x.ngay_dang?`<div class="meta" style="margin-top:6px">Đăng ngày ${esc(x.ngay_dang)}</div>`:""}${btn(x.link,"Xem chi tiết")}</div>`,
+  abroad:x=>`<div class="item${expired(x)?" exp":""}"><span class="badge">${esc(x.thi_truong)}</span>${expired(x)?' <span class="badge exp">Đã hết hạn đăng ký</span>':""}<h3>${esc(x.ten_don_hang)}</h3>${meta([x.nganh_nghe,x.so_luong&&"SL: "+x.so_luong,x.gioi_tinh,x.do_tuoi&&"Tuổi: "+x.do_tuoi,x.dia_diem_lam_viec])}${line("Thu nhập",x.muc_luong)}${line("Chi phí dự kiến",x.chi_phi)}${line("Doanh nghiệp",x.doanh_nghiep)}${line("Hạn đăng ký",x.han_nop)}${x.mo_ta?`<p>${esc(x.mo_ta)}</p>`:""}${btn(x.link,"Xem chi tiết / đăng ký")}</div>`,
   training:x=>`<div class="item"><h3>${esc(x.ten_khoa)}</h3>${meta([x.co_so,x.dia_diem,x.thoi_gian,x.khai_giang&&"Khai giảng: "+x.khai_giang])}${line("Học phí",x.hoc_phi)}${line("Hỗ trợ",x.ho_tro)}${x.mo_ta?`<p class="pl">${esc(x.mo_ta)}</p>`:""}${btn(x.link,"Đăng ký / tìm hiểu")}</div>`,
   policies:x=>`<div class="item">${x.nhom?`<span class="badge">${esc(x.nhom)}</span>`:""}<h3>${esc(x.tieu_de)}</h3>${line("Đối tượng",x.doi_tuong)}${x.noi_dung?`<p class="pl">${esc(x.noi_dung)}</p>`:""}${(x.dieu_kien||x.ho_so||x.noi_nop)?`<details><summary>Điều kiện, hồ sơ, nơi nộp</summary>${sec("Điều kiện",x.dieu_kien)}${sec("Hồ sơ",x.ho_so)}${sec("Nơi nộp, thời hạn, lưu ý",x.noi_nop)}</details>`:""}${x.can_cu?`<div class="meta" style="margin-top:8px">Căn cứ: ${esc(x.can_cu)}</div>`:""}${btn(x.link,"Xem thêm")}</div>`,
   docs:x=>`<div class="item"><h3>${esc(x.ten)}</h3>${meta([x.loai,x.so_hieu,x.ngay])}${x.tom_tat?`<p class="pl">${esc(x.tom_tat)}</p>`:""}${btn(x.link_pdf,"Mở / tải PDF")}</div>`}[p];

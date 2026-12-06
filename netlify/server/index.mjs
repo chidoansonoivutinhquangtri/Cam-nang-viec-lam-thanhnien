@@ -101,7 +101,9 @@ async function siteData() {
     let rows = res[i];
     if (!rows) return;
     if (name === "Viec_lam" || name === "Viec_lam_ngoai_nuoc") {
-      rows = rows.filter((x) => { const d = parseD(x.han_nop); return !d || d >= today });
+      // Giữ cả tin quá hạn nhưng ghi chú để chatbot ưu tiên tin còn hạn.
+      rows = [...rows].sort((a, b) => { const ex = (r) => { const d = parseD(r.han_nop); return d && d < today ? 1 : 0 }; return ex(a) - ex(b) })
+        .map((x) => { const d = parseD(x.han_nop); return d && d < today ? { ...x, tinh_trang: "đã quá hạn nộp" } : x });
     }
     const lines = rows.slice(0, 120).map((r) =>
       "- " + Object.entries(r).filter(([k, v]) => v && k !== "hien_thi").map(([k, v]) => `${k}: ${v.replace(/\s+/g, " ").slice(0, 600)}`).join(" | ")
