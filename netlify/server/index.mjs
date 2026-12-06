@@ -40,19 +40,47 @@ function parseCSV(t) {
   return out;
 }
 
-async function loadTab(name) {
+// Đọc một tab: thử nguồn chính rồi nguồn dự phòng. Trả về { rows, src } hoặc null.
+async function fetchTab(name) {
   for (const id of [SHEET_ID, SHEET_FALLBACK]) {
     try {
       const gid = GIDS[id][name];
-      const u = `https://docs.google.com/spreadsheets/d/e/${id}/pub?gid=${gid}&single=true&output=csv`;
-      const res = await fetch(u, { signal: AbortSignal.timeout(7000) });
+      const u = `https://docs.google.com/spreadsheets/d/e/${id}/pub?gid=${gid}&single=true&output=csv&_=${Date.now()}`;
+      const res = await fetch(u, { signal: AbortSignal.timeout(7000), redirect: "follow" });
       if (!res.ok) continue;
       const rows = parseCSV(await res.text());
       if (!rows.h.includes(TABS[name].req)) continue;
-      return rows.filter((r) => !/^(n|no|false|0|ẩn)$/i.test(r.hien_thi || ""));
+      return { rows: rows.filter((r) => !/^(n|no|false|0|ẩn)$/i.test(r.hien_thi || "")), src: id === SHEET_ID ? "nguồn chính" : "nguồn dự phòng" };
     } catch {}
   }
   return null;
+}
+
+// Bộ nhớ đệm ngắn cho toàn bộ bảng tính, dùng chung cho trang web (/api/sheet) và chatbot.
+const SHEET_TTL = 60 * 1000;
+let sheetCache = { at: 0, data: null, pending: null };
+async function allTabs() {
+  if (sheetCache.data && Date.now() - sheetCache.at < SHEET_TTL) return sheetCache.data;
+  if (!sheetCache.pending) {
+    sheetCache.pending = (async () => {
+      const names = Object.keys(TABS);
+      const res = await Promise.all(names.map(fetchTab));
+      const tabs = {}, src = {};
+      names.forEach((n, i) => {
+        if (res[i]) { tabs[n] = res[i].rows; src[n] = res[i].src }
+        else if (sheetCache.data?.tabs[n]) { tabs[n] = sheetCache.data.tabs[n]; src[n] = sheetCache.data.src[n] + " (bộ nhớ đệm)" }
+        else { tabs[n] = null; src[n] = "LỖI" }
+      });
+      const data = { updated: new Date().toISOString(), tabs, src };
+      if (res.some(Boolean)) sheetCache = { at: Date.now(), data, pending: null };
+      return data;
+    })().finally(() => { sheetCache.pending = null });
+  }
+  return sheetCache.pending;
+}
+
+async function loadTab(name) {
+  return (await allTabs()).tabs[name];
 }
 
 const parseD = (s) => {
@@ -115,7 +143,25 @@ DỮ LIỆU TRÊN TRANG (cập nhật từ Google Sheets):
 ${data || "(Tạm thời chưa đọc được dữ liệu bảng tính.)"}`;
 }
 
+async function sheetApi() {
+  try {
+    const data = await allTabs();
+    const ok = Object.values(data.tabs).some(Boolean);
+    return Response.json(data, {
+      status: ok ? 200 : 502,
+      headers: ok
+        ? { "Cache-Control": "public, max-age=0, must-revalidate", "Netlify-CDN-Cache-Control": "public, durable, max-age=60, stale-while-revalidate=300" }
+        : { "Cache-Control": "no-store" },
+    });
+  } catch {
+    return Response.json({ error: "Không đọc được bảng tính" }, { status: 502, headers: { "Cache-Control": "no-store" } });
+  }
+}
+
 export default async (req) => {
+  const { pathname } = new URL(req.url);
+  if (pathname === "/api/sheet") return req.method === "GET" ? sheetApi() : new Response("Method Not Allowed", { status: 405 });
+  if (pathname !== "/api/chat") return Response.json({ error: "Không tìm thấy" }, { status: 404 });
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
   let body;
   try { body = await req.json() } catch { return Response.json({ error: "Dữ liệu không hợp lệ" }, { status: 400 }) }
@@ -162,4 +208,4 @@ export default async (req) => {
   );
 };
 
-export const config = { path: "/api/chat" };
+export const config = { path: ["/api/chat", "/api/sheet"] };

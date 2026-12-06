@@ -68,6 +68,18 @@ async function loadTab(name,key){
  }
  SRCUSED[name]="LỖI";throw err}
 
+/* Đọc toàn bộ bảng tính qua máy chủ của trang (/api/sheet) để không phụ thuộc vào việc
+   trình duyệt/mạng của người xem có truy cập được Google hay không. Lỗi thì đọc trực tiếp Google. */
+async function loadApi(){
+ try{
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),10000);
+  const res=await fetch("/api/sheet",{signal:ac.signal,cache:"no-cache"}).finally(()=>clearTimeout(tm));
+  if(!res.ok)return null;
+  const j=await res.json();if(!j||!j.tabs)return null;
+  Object.keys(j.tabs).forEach(n=>{if(j.tabs[n])SRCUSED[n]="máy chủ · "+((j.src||{})[n]||"")});
+  return j.tabs;
+ }catch(e){return null}}
+
 const bigImg=u=>{const m=/\/d\/([\w-]+)|[?&]id=([\w-]+)/.exec(u||"");return m?`https://drive.google.com/thumbnail?id=${m[1]||m[2]}&sz=w1400`:u};
 function setBg(){const u=CFG.anh_nen_trang?bigImg(CFG.anh_nen_trang):"";document.body.style.setProperty("--bg-img",u?`url("${u}")`:"")}
 
@@ -80,7 +92,8 @@ function prepare(){
 async function init(silent){
  if(!silent){try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(c&&c.d){RAW=JSON.stringify(c.d);DATA=c.d;LIVE=true;prepare();render(true)}}catch(e){}}
  const cached=!!RAW,k=Object.keys(TABS),nd={};
- const res=await Promise.all(k.map(x=>loadTab(TABS[x],x).catch(()=>null)));
+ const api=await loadApi();
+ const res=await Promise.all(k.map(x=>(api&&api[TABS[x]])?api[TABS[x]]:loadTab(TABS[x],x).catch(()=>null)));
  k.forEach((x,i)=>{if(res[i])nd[x]=res[i]});
  if(!res.slice(0,5).some(Boolean)){if(!RAW){DATA={};LIVE=false;prepare();render(true)}return}
  const s=JSON.stringify(nd);if(s===RAW)return;
