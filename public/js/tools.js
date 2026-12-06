@@ -120,12 +120,33 @@ function bhtn(){
     <li>Đóng đủ 12 – 36 tháng: hưởng 03 tháng; sau đó cứ đóng đủ thêm 12 tháng được hưởng thêm 01 tháng; tối đa 12 tháng. Số tháng lẻ chưa tính được bảo lưu.</li>
     <li>Tháng hưởng tính theo tháng dương lịch: từ ngày bắt đầu hưởng đến ngày đó của tháng sau trừ 01 ngày.</li>
    </ul></details>
+  <details><summary>Quyền lợi và trách nhiệm của người lao động khi hưởng trợ cấp thất nghiệp</summary>
+   <p><b>Quyền lợi</b></p>
+   <ul>
+    <li>Được hưởng trợ cấp thất nghiệp hằng tháng theo quyết định của Sở Nội vụ khi đủ điều kiện.</li>
+    <li>Được cơ quan bảo hiểm xã hội đóng bảo hiểm y tế từ quỹ bảo hiểm thất nghiệp trong thời gian hưởng trợ cấp.</li>
+    <li>Được tư vấn, giới thiệu việc làm miễn phí tại Trung tâm Dịch vụ việc làm.</li>
+    <li>Được hỗ trợ đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề theo quy định.</li>
+    <li>Được bảo lưu thời gian đóng bảo hiểm thất nghiệp chưa hưởng (hoặc khi bị chấm dứt hưởng trong một số trường hợp) để tính cho lần hưởng sau.</li>
+    <li>Được khiếu nại, tố cáo về bảo hiểm thất nghiệp theo quy định của pháp luật.</li>
+   </ul>
+   <p><b>Trách nhiệm</b></p>
+   <ul>
+    <li>Kê khai trung thực, đầy đủ thông tin và nộp hồ sơ đúng thời hạn.</li>
+    <li>Trực tiếp đến nhận quyết định hưởng và nhận tiền trợ cấp theo lịch hẹn; quá thời hạn mà không đến nhận được coi là không có nhu cầu hưởng.</li>
+    <li>Thông báo hằng tháng về việc tìm kiếm việc làm với Trung tâm Dịch vụ việc làm trong thời gian hưởng trợ cấp theo lịch hẹn.</li>
+    <li>Thông báo kịp thời khi có việc làm, thực hiện nghĩa vụ quân sự/công an, đi học từ 12 tháng trở lên, ra nước ngoài định cư hoặc thuộc các trường hợp chấm dứt hưởng khác.</li>
+    <li>Tham gia tư vấn, giới thiệu việc làm, đào tạo nghề khi được Trung tâm Dịch vụ việc làm giới thiệu; không từ chối việc làm phù hợp không có lý do chính đáng.</li>
+    <li>Hoàn trả số tiền trợ cấp đã nhận không đúng quy định (nếu có).</li>
+   </ul>
+  </details>
   <details><summary>Hồ sơ và nơi nộp</summary>
    <ul>
     <li>Đề nghị hưởng trợ cấp thất nghiệp theo <b>Mẫu số 10</b> ban hành kèm theo Nghị định 374/2025/NĐ-CP.</li>
     <li>Bản chính hoặc bản sao có chứng thực (hoặc bản điện tử) giấy tờ xác nhận chấm dứt hợp đồng: hợp đồng hết hạn, quyết định thôi việc, thông báo/thỏa thuận chấm dứt hợp đồng…</li>
     <li>Sổ bảo hiểm xã hội.</li>
     <li>Nộp trực tiếp tại Trung tâm Dịch vụ việc làm tỉnh Quảng Trị hoặc qua Cổng Dịch vụ công Quốc gia. Nếu không còn nhu cầu hưởng, nộp đề nghị không hưởng (Mẫu số 11) trong 10 ngày làm việc kể từ ngày nộp hồ sơ.</li>
+    <li><b>Phòng Bảo hiểm thất nghiệp</b> – Điện thoại: <a href="tel:02333565568">02333 565 568</a> – <a href="tel:02326250990">02326 250 990</a> – Hotline 24/7: <a href="tel:0914407368">0914 407 368</a> (Chuyên viên).</li>
    </ul>
    <div class="row"><a class="btn" href="https://dichvucong.gov.vn" target="_blank" rel="noopener">Cổng Dịch vụ công Quốc gia</a><a class="btn yt" href="https://www.youtube.com/watch?v=zlSMtS8ZU-w" target="_blank" rel="noopener">▶ Video hướng dẫn nộp hồ sơ</a><a class="btn alt" href="#docs">Xem văn bản, biểu mẫu</a></div>
    <div class="calc-video"><iframe src="https://www.youtube-nocookie.com/embed/zlSMtS8ZU-w" title="Video hướng dẫn nộp hồ sơ hưởng trợ cấp thất nghiệp qua Cổng Dịch vụ công Quốc gia" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
