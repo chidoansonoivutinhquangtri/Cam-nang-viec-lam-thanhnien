@@ -127,7 +127,8 @@ function bhtn(){
     <li>Sổ bảo hiểm xã hội.</li>
     <li>Nộp trực tiếp tại Trung tâm Dịch vụ việc làm tỉnh Quảng Trị hoặc qua Cổng Dịch vụ công Quốc gia. Nếu không còn nhu cầu hưởng, nộp đề nghị không hưởng (Mẫu số 11) trong 10 ngày làm việc kể từ ngày nộp hồ sơ.</li>
    </ul>
-   <div class="row"><a class="btn" href="https://dichvucong.gov.vn" target="_blank" rel="noopener">Cổng Dịch vụ công Quốc gia</a><a class="btn alt" href="#docs">Xem văn bản, biểu mẫu</a></div>
+   <div class="row"><a class="btn" href="https://dichvucong.gov.vn" target="_blank" rel="noopener">Cổng Dịch vụ công Quốc gia</a><a class="btn yt" href="https://www.youtube.com/watch?v=zlSMtS8ZU-w" target="_blank" rel="noopener">▶ Video hướng dẫn nộp hồ sơ</a><a class="btn alt" href="#docs">Xem văn bản, biểu mẫu</a></div>
+   <div class="calc-video"><iframe src="https://www.youtube-nocookie.com/embed/zlSMtS8ZU-w" title="Video hướng dẫn nộp hồ sơ hưởng trợ cấp thất nghiệp qua Cổng Dịch vụ công Quốc gia" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   </details>
  </div>`}
 
