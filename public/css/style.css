@@ -884,3 +884,87 @@ a.tile.calc-tile b{color:#0f5f33}
 @media (min-width:2100px){
   .hdr-pic img{width:auto;max-height:200px;box-shadow:0 0 28px rgba(0,20,90,.3)}
 }
+
+/* ================= MÀN HÌNH RỘNG: NỘI DUNG TO HƠN, ĐỠ TRỐNG =================
+   Chỉ áp dụng cho laptop/máy tính màn hình rộng (>= 1280px).
+   Điện thoại, tablet và laptop nhỏ giữ nguyên bố cục hiện tại. */
+@media (min-width:1280px){
+  main{max-width:1180px;padding:24px 30px 20px}
+  .grid{gap:16px}
+  .tile{padding:16px;border-radius:18px}
+  a.tile.h{gap:14px;padding:16px 38px 16px 16px}
+  a.tile.h::after{right:15px;font-size:1.6rem}
+  .tile .ic{width:48px;height:48px;font-size:1.4rem;border-radius:13px}
+  .tile b{font-size:1rem}
+  .tile .s{font-size:.86rem}
+  a.tile.hero{padding:16px 40px 16px 16px}
+  a.tile.hero .ic{width:50px;height:50px;font-size:1.5rem}
+  a.tile.hero b{font-size:1.12rem}
+  a.tile.hero .s{font-size:.88rem}
+  a.tile.hero::after{right:16px;font-size:1.75rem}
+  .cal{padding:13px 16px;column-gap:16px;row-gap:3px}
+  .cal .box{width:80px}
+  .cal .d{font-size:2rem}
+  .cal .m{font-size:.66rem}
+  .cal .w{font-size:.78rem}
+  .cal .ct{font-size:.76rem}
+  .cal .info{font-size:.84rem;line-height:1.38}
+  .cal .badge2{font-size:.78rem}
+  .cal .more{font-size:.8rem}
+  .reg b{font-size:1.06rem}
+  .reg .s{font-size:.9rem}
+  .contact .ic{width:38px;height:38px;font-size:1.15rem}
+  .contact b{font-size:1.02rem}
+  .reg .row,.contact .row{margin-top:12px;gap:10px}
+  .btn{min-height:44px;padding:9px 16px;font-size:.9rem;border-radius:12px}
+  h2{font-size:1.45rem;margin:0 0 14px}
+  .note{padding:12px 16px;font-size:.9rem}
+  input[type=search]{min-height:46px;font-size:.95rem}
+  .chip{min-height:36px;padding:5px 14px;font-size:.85rem}
+  .cards{gap:14px}
+  .item{padding:16px 18px}
+  .item h3{font-size:1.04rem}
+  .item .meta{font-size:.86rem}
+  .item p{font-size:.92rem}
+  footer{margin:26px 0 8px;font-size:.86rem}
+}
+/* Màn hình Full HD trở lên (>= 1600px) */
+@media (min-width:1600px){
+  main{max-width:1320px;padding:28px 34px 22px}
+  .grid{gap:18px}
+  .tile{padding:18px}
+  a.tile.h{gap:16px;padding:18px 42px 18px 18px}
+  .tile .ic{width:54px;height:54px;font-size:1.55rem;border-radius:14px}
+  .tile b{font-size:1.08rem}
+  .tile .s{font-size:.92rem}
+  a.tile.hero{padding:20px 44px 20px 20px}
+  a.tile.hero .ic{width:58px;height:58px;font-size:1.7rem}
+  a.tile.hero b{font-size:1.25rem}
+  a.tile.hero .s{font-size:.95rem}
+  a.tile.hero::after{font-size:1.9rem}
+  .cal{padding:15px 18px}
+  .cal .box{width:88px}
+  .cal .d{font-size:2.25rem}
+  .cal .m{font-size:.7rem}
+  .cal .w{font-size:.82rem}
+  .cal .ct{font-size:.8rem}
+  .cal .info{font-size:.9rem}
+  .cal .badge2{font-size:.82rem}
+  .cal .more{font-size:.85rem}
+  .reg b{font-size:1.14rem}
+  .reg .s{font-size:.95rem}
+  .contact .ic{width:42px;height:42px;font-size:1.25rem}
+  .contact b{font-size:1.1rem}
+  .btn{min-height:48px;font-size:.96rem}
+  h2{font-size:1.58rem}
+  .item h3{font-size:1.1rem}
+  .item .meta{font-size:.9rem}
+  .item p{font-size:.96rem}
+  footer{font-size:.9rem}
+}
+
+/* ================= VIDEO HƯỚNG DẪN NỘP HỒ SƠ TRỢ CẤP THẤT NGHIỆP ================= */
+.btn.yt{background:#d93025;color:#fff}
+.btn.yt:hover{background:#b3261e;box-shadow:0 6px 16px rgba(217,48,37,.3)}
+.calc-video{position:relative;width:100%;max-width:720px;aspect-ratio:16/9;margin:4px 0 8px;border-radius:12px;overflow:hidden;background:#000;box-shadow:var(--sh)}
+.calc-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
