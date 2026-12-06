@@ -688,6 +688,8 @@ a.tile.calc-tile b{color:#0f5f33}
 .calc-info details{background:rgba(255,255,255,.95);border:1.5px solid var(--line);border-left:5px solid #1f9d55;border-radius:14px;padding:8px 14px;margin:0;box-shadow:var(--sh)}
 .calc-info ul{margin:6px 0 8px;padding-left:20px;font-size:.87rem;line-height:1.55}
 .calc-info li{margin-bottom:5px}
+.calc-info p{margin:8px 0 0;font-size:.89rem}
+.calc-info li a[href^="tel:"]{font-weight:700;white-space:nowrap}
 .calc-info .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .calc-info .row .btn{margin-top:0}
 @media (min-width:760px){
