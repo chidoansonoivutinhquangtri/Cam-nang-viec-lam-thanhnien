@@ -26,7 +26,8 @@ const PAGES=[
   ["abroad","🌏","Ngoài nước","Việc làm ngoài nước"],
   ["training","🎓","Học nghề","Đào tạo & Học nghề"],
   ["policies","📋","Chính sách","Chính sách hỗ trợ"],
-  ["docs","📄","Tài liệu","Văn bản & Biểu mẫu"]
+  ["docs","📄","Tài liệu","Văn bản & Biểu mẫu"],
+  ["bhtn","🧮","Trợ cấp TN","Tính trợ cấp thất nghiệp"] // chỉ hiện ở thanh bên máy tính; trên điện thoại vào qua thẻ ở Trang chủ
 ];
 
 const $=s=>document.querySelector(s);
@@ -96,16 +97,17 @@ function render(top){
      <div class="sb-brand-txt"><span>ĐOÀN TNCS HỒ CHÍ MINH</span><b>SỞ NỘI VỤ TỈNH QUẢNG TRỊ</b></div>
    </div>
    <div class="sb-links">
-     ${PAGES.map(([k,i,lm,ld])=>`<a href="#${k}" ${k===p?'aria-current="page"':''}><span class="nav-ic" aria-hidden="true">${i}</span><span class="nav-lbl">${isDesk?ld:lm}</span></a>`).join("")}
+     ${PAGES.filter(([k])=>isDesk||k!=="bhtn").map(([k,i,lm,ld])=>`<a href="#${k}" ${k===p?'aria-current="page"':''}><span class="nav-ic" aria-hidden="true">${i}</span><span class="nav-lbl">${isDesk?ld:lm}</span></a>`).join("")}
    </div>
    <div class="sb-foot">Đoàn TNCS Hồ Chí Minh<br><b>Sở Nội vụ tỉnh Quảng Trị</b></div>`;
  let h=LIVE?"":`<div class="note">Đang hiển thị dữ liệu mẫu. Dữ liệu thật sẽ hiện sau khi kết nối bảng tính Google Sheets.</div>`;
  if(/[?&]debug/.test(location.search))h+=`<div class="note"><b>Kiểm tra kết nối</b> (bỏ ?debug khỏi địa chỉ để ẩn):<br>${Object.keys(TABS).map(k=>esc(TABS[k])+": "+esc(SRCUSED[TABS[k]]||"chưa đọc")).join("<br>")}</div>`;
- h+=p==="home"?home():list(p);
+ h+=p==="home"?home():p==="bhtn"?bhtn():list(p);
  h+=`<footer>${esc(CFG.don_vi||"")}</footer>`;
  $("#app").innerHTML=h;
  const s=$("#s");if(s)s.oninput=e=>{q=e.target.value;const pos=q.length;render();const n=$("#s");n.focus();n.setSelectionRange(pos,pos)};
  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+ if(p==="bhtn")bindBhtn();
  if(top)window.scrollTo(0,0)}
 
 const WD=["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
@@ -134,6 +136,7 @@ function home(){
  ${t("training","🎓",n("training")+" khóa học đào tạo","c2")}
  ${t("policies","📋",n("policies")+" chính sách hỗ trợ","c3")}
  ${t("docs","📄",n("docs")+" văn bản, biểu mẫu","c4")}
+ <a class="tile h calc-tile" href="#bhtn"><div class="ic" aria-hidden="true">🧮</div><div><b>Thử tính hưởng trợ cấp thất nghiệp</b><span class="s">Tính nhanh mức hưởng, số tháng được hưởng theo Luật Việc làm 2025 và Nghị định 374/2025/NĐ-CP</span></div><span class="calc-tag">Mới</span></a>
  <div class="tile reg"><b style="margin-top:0">${esc(T("reg"))}</b><span class="s">Xem việc làm trong tỉnh, đăng ký lao động và tìm việc qua các kênh sau.</span>
   <div class="row"><a class="btn" href="${L("link_website")}" target="_blank" rel="noopener">Website việc làm Quảng Trị</a><a class="btn alt" href="${L("link_form")}" target="_blank" rel="noopener">Đăng ký tìm việc làm trực tuyến</a><a class="btn alt" href="${L("link_fanpage")}" target="_blank" rel="noopener">Fanpage Sàn giao dịch việc làm</a></div></div>
  <div class="tile contact"><div class="ct"><div class="ic" aria-hidden="true">🌐</div><b>LIÊN HỆ HỖ TRỢ</b></div>
@@ -178,6 +181,6 @@ let wasDesk=window.innerWidth>=900;
 addEventListener("resize",()=>{const d=window.innerWidth>=900;if(d!==wasDesk){wasDesk=d;render()}});
 init();
 let LASTLOAD=Date.now();
-const softRefresh=()=>{if(document.hidden||(document.activeElement&&document.activeElement.id==="s"))return;LASTLOAD=Date.now();init(true).catch(()=>{})};
+const softRefresh=()=>{const ae=document.activeElement;if(document.hidden||(ae&&(ae.id==="s"||ae.closest&&ae.closest("#calc"))))return;LASTLOAD=Date.now();init(true).catch(()=>{})};
 setInterval(softRefresh,REFRESH_MS);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-LASTLOAD>60000)softRefresh()});

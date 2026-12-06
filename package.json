@@ -1,0 +1,12 @@
+{
+  "name": "cam-nang-viec-lam-thanh-nien",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@netlify/server": "^0.1.6"
+  }
+}
