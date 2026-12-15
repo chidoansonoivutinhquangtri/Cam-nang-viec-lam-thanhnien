@@ -7,6 +7,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
-    "@netlify/server": "^0.1.6"
+    "@netlify/database": "^2.0.4",
+    "@netlify/server": "^0.1.6",
+    "web-push": "^4.0.0"
   }
 }
