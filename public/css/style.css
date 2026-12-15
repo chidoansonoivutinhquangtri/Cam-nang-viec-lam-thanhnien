@@ -974,3 +974,22 @@ a.tile.calc-tile b{color:#0f5f33}
 /* Tin đã quá hạn nộp: vẫn hiển thị nhưng làm mờ nhẹ */
 .badge.exp{background:#8d8d86;color:#fff}
 .item.exp{opacity:.78}
+
+/* ================= CÀI ỨNG DỤNG & THÔNG BÁO ================= */
+.pwa-bar{
+  position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));
+  transform:translate(-50%,-140%);transition:transform .35s ease;
+  width:min(560px,calc(100% - 20px));z-index:60;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  padding:12px 40px 12px 14px;border-radius:var(--r);
+  background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid var(--line);box-shadow:0 14px 36px rgba(10,47,122,.22);color:var(--ink);font-size:.9rem;line-height:1.4
+}
+.pwa-bar.in{transform:translate(-50%,0)}
+.pwa-ic{font-size:1.6rem;flex:none}
+.pwa-txt{flex:1 1 220px;min-width:0}
+.pwa-act{display:flex;gap:8px;flex-wrap:wrap}
+.pwa-act .btn{margin:0;padding:8px 14px;font-size:.86rem}
+.pwa-x{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:1rem;cursor:pointer}
+.pwa-x:hover{background:rgba(11,79,179,.08)}
+.cb-wait{font-size:.84rem;color:var(--mute);margin-right:6px}
