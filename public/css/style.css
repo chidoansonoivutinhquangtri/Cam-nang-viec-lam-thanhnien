@@ -564,6 +564,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     color:var(--mute);
     line-height:1.4;
   }
+  .sb-foot b{white-space:nowrap}
 
   main{
     max-width:var(--w);
