@@ -404,6 +404,9 @@ input[type=search]:focus{
 details{margin-top:10px}
 details summary{cursor:pointer;color:var(--blue2);font-weight:700;font-size:.89rem;padding:4px 0}
 footer{text-align:center;margin:28px 0 8px;font-size:.82rem;color:var(--mute)}
+footer .copyright{margin-top:4px}
+/* Trang chủ trên điện thoại, máy tính bảng dọc: chừa chỗ để nút trợ lý AI không che chân trang */
+@media (max-width:899px){body:has(.cb.on-home) footer{margin-bottom:84px}}
 
 /* ================= NAVIGATION MOBILE ================= */
 nav.sidebar{

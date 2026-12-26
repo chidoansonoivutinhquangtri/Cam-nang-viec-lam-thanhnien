@@ -116,7 +116,7 @@ function render(top){
  let h=LIVE?"":`<div class="note">Đang hiển thị dữ liệu mẫu. Dữ liệu thật sẽ hiện sau khi kết nối bảng tính Google Sheets.</div>`;
  if(/[?&]debug/.test(location.search))h+=`<div class="note"><b>Kiểm tra kết nối</b> (bỏ ?debug khỏi địa chỉ để ẩn):<br>${Object.keys(TABS).map(k=>esc(TABS[k])+": "+esc(SRCUSED[TABS[k]]||"chưa đọc")).join("<br>")}</div>`;
  h+=p==="home"?home():p==="bhtn"?bhtn():list(p);
- h+=`<footer>${esc(CFG.don_vi||"")}</footer>`;
+ h+=`<footer>${esc(CFG.don_vi||"")}<div class="copyright">© Thiết kế và phát triển bởi <b>Đồng Thị Tùng Lâm</b></div></footer>`;
  $("#app").innerHTML=h;
  const s=$("#s");if(s)s.oninput=e=>{q=e.target.value;const pos=q.length;render();const n=$("#s");n.focus();n.setSelectionRange(pos,pos)};
  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
