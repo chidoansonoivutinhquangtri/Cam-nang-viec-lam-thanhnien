@@ -112,7 +112,7 @@ function render(top){
    <div class="sb-links">
      ${PAGES.filter(([k])=>isDesk||k!=="bhtn").map(([k,i,lm,ld])=>`<a href="#${k}" ${k===p?'aria-current="page"':''}><span class="nav-ic" aria-hidden="true">${i}</span><span class="nav-lbl">${isDesk?ld:lm}</span></a>`).join("")}
    </div>
-   <div class="sb-foot">Đoàn TNCS Hồ Chí Minh<br><b>Sở Nội vụ tỉnh Quảng Trị</b></div>`;
+   <div class="sb-foot">© Thiết kế và phát triển bởi <b>Đồng Thị Tùng Lâm</b></div>`;
  let h=LIVE?"":`<div class="note">Đang hiển thị dữ liệu mẫu. Dữ liệu thật sẽ hiện sau khi kết nối bảng tính Google Sheets.</div>`;
  if(/[?&]debug/.test(location.search))h+=`<div class="note"><b>Kiểm tra kết nối</b> (bỏ ?debug khỏi địa chỉ để ẩn):<br>${Object.keys(TABS).map(k=>esc(TABS[k])+": "+esc(SRCUSED[TABS[k]]||"chưa đọc")).join("<br>")}</div>`;
  h+=p==="home"?home():p==="bhtn"?bhtn():list(p);
