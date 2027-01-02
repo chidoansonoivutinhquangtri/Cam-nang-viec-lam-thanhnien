@@ -30,7 +30,7 @@
   <circle cx="30" cy="86" r="3" fill="#ffd400"/><circle cx="90" cy="86" r="3" fill="#ffd400"/>
  </svg>`};
 
- const SUGG=["Có việc làm nào đang tuyển ở Quảng Trị?","Đi làm việc ở Nhật Bản, Hàn Quốc cần điều kiện gì?","Cách tính trợ cấp thất nghiệp?","Có khóa học nghề nào được hỗ trợ?","Sàn giao dịch việc làm sắp tới khi nào?"];
+ const SUGG=["Có việc làm nào đang tuyển ở Quảng Trị?","Đi làm việc ở Nhật Bản, Hàn Quốc cần điều kiện gì?","Cách tính trợ cấp thất nghiệp?","Vay vốn thanh niên khởi nghiệp cần điều kiện gì?","Nghị định 338/2025/NĐ-CP quy định những gì?","Trang có những luật, nghị định nào về việc làm?","Sàn giao dịch việc làm sắp tới khi nào?"];
  const HKEY="cn_chat_v1";
  let msgs=[];try{msgs=JSON.parse(sessionStorage.getItem(HKEY)||"[]")}catch(e){msgs=[]}
  let busy=false;
@@ -40,11 +40,11 @@
    <span class="cb-fab-bot">${robot()}</span><span class="cb-fab-tip">Xin chào! Hỏi mình nhé 👋</span>
   </button>
   <section class="cb-panel" id="cb-panel" role="dialog" aria-label="Trợ lý AI Việc làm" hidden>
-   <header class="cb-head"><span class="cb-av">${robot()}</span><div><b>Trợ lý AI Việc làm</b><span><i class="dot"></i>Trực tuyến · trả lời theo dữ liệu trên trang</span></div>
+   <header class="cb-head"><span class="cb-av">${robot()}</span><div><b>Trợ lý AI Việc làm</b><span><i class="dot"></i>Trực tuyến · tra cứu việc làm, chính sách, văn bản</span></div>
     <button type="button" class="cb-x cb-clear" title="Xóa cuộc trò chuyện" aria-label="Xóa cuộc trò chuyện">⟲</button>
     <button type="button" class="cb-x cb-close" aria-label="Đóng">✕</button></header>
    <div class="cb-body" aria-live="polite"></div>
-   <form class="cb-form"><textarea rows="1" maxlength="1500" placeholder="Nhập câu hỏi của bạn…" aria-label="Nhập câu hỏi"></textarea><button type="submit" class="cb-send" aria-label="Gửi">➤</button></form>
+   <form class="cb-form"><textarea rows="1" maxlength="3000" placeholder="Nhập câu hỏi của bạn…" aria-label="Nhập câu hỏi"></textarea><button type="submit" class="cb-send" aria-label="Gửi">➤</button></form>
    <div class="cb-foot">Thông tin do AI tổng hợp, mang tính tham khảo.</div>
   </section>`;
  document.body.appendChild(root);
@@ -64,8 +64,8 @@
   if(inl)out+="</ul>";return out}
 
  function paint(){
-  let h=`<div class="cb-msg bot"><span class="cb-av sm">${robot()}</span><div class="cb-bub"><p>Xin chào! Mình là <b>Trợ lý AI</b> của Cẩm nang Việc làm Thanh niên Quảng Trị. Bạn có thể hỏi về việc làm trong nước, ngoài nước, học nghề, chính sách hỗ trợ hay cách tính trợ cấp thất nghiệp.</p></div></div>`;
-  h+=msgs.map(m=>m.role==="user"?`<div class="cb-msg me"><div class="cb-bub">${e(m.content).replace(/\n/g,"<br>")}</div></div>`:`<div class="cb-msg bot"><span class="cb-av sm">${robot()}</span><div class="cb-bub">${md(m.content)||'<span class="cb-typing"><i></i><i></i><i></i></span>'}</div></div>`).join("");
+  let h=`<div class="cb-msg bot"><span class="cb-av sm">${robot()}</span><div class="cb-bub"><p>Xin chào! Mình là <b>Trợ lý AI</b> của Cẩm nang Việc làm Thanh niên Quảng Trị. Bạn có thể hỏi về việc làm trong nước, ngoài nước, học nghề, chính sách hỗ trợ, tra cứu luật, nghị định, văn bản hiện hành hay cách tính trợ cấp thất nghiệp.</p></div></div>`;
+  h+=msgs.map(m=>m.role==="user"?`<div class="cb-msg me"><div class="cb-bub">${e(m.content).replace(/\n/g,"<br>")}</div></div>`:`<div class="cb-msg bot"><span class="cb-av sm">${robot()}</span><div class="cb-bub">${md(m.content)||(m.wait?'<span class="cb-wait">Đang có nhiều người hỏi, bạn chờ chút nhé…</span> ':'')+'<span class="cb-typing"><i></i><i></i><i></i></span>'}</div></div>`).join("");
   if(!msgs.length)h+=`<div class="cb-sugg">${SUGG.map(s=>`<button type="button">${e(s)}</button>`).join("")}</div>`;
   body.innerHTML=h;body.scrollTop=body.scrollHeight}
 
@@ -75,13 +75,19 @@
   q=(q||"").trim();if(!q||busy)return;busy=true;form.classList.add("busy");
   msgs.push({role:"user",content:q});const a={role:"assistant",content:""};msgs.push(a);paint();
   try{
-   const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs.slice(0,-1).slice(-12)})});
-   if(!res.ok||!res.body){let m="Xin lỗi, Trợ lý đang bận. Vui lòng thử lại sau ít phút.";try{const j=await res.json();if(j.error)m=j.error}catch(x){}a.content=m}
+   /* Nhiều người hỏi cùng lúc: nếu máy chủ tạm quá tải (429/502/503/504) thì tự xếp hàng và gửi lại, không báo bận ngay */
+   const payload=JSON.stringify({messages:msgs.slice(0,-1).slice(-16)});let res;
+   for(let t=0;t<5;t++){
+    try{res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:payload})}catch(x){res=null;if(t>=2)throw x}
+    if(res&&![429,502,503,504].includes(res.status))break;
+    if(t<4){a.content="";a.wait=true;paint();await new Promise(r=>setTimeout(r,1500*(t+1)+Math.random()*1000))}}
+   a.wait=false;
+   if(!res||!res.ok||!res.body){let m="Xin lỗi, hiện có rất nhiều người đang hỏi. Bạn vui lòng gửi lại câu hỏi sau ít giây nhé.";if(res)try{const j=await res.json();if(j.error)m=j.error}catch(x){}a.content=m}
    else{const rd=res.body.getReader(),dec=new TextDecoder();let last=0;
     for(;;){const {done,value}=await rd.read();if(done)break;a.content+=dec.decode(value,{stream:true});const now=Date.now();if(now-last>60){last=now;paint()}}}
    if(!a.content.trim())a.content="Xin lỗi, mình chưa có câu trả lời. Bạn thử hỏi lại theo cách khác nhé.";
   }catch(x){a.content="Không kết nối được tới Trợ lý. Vui lòng kiểm tra mạng và thử lại."}
-  busy=false;form.classList.remove("busy");save();paint()}
+  a.wait=false;delete a.wait;busy=false;form.classList.remove("busy");save();paint()}
 
  function open(q){panel.hidden=false;root.classList.add("open");fab.setAttribute("aria-expanded","true");paint();if(q)ask(q);else setTimeout(()=>ta.focus(),50)}
  function close(){panel.hidden=true;root.classList.remove("open");fab.setAttribute("aria-expanded","false");fab.focus()}

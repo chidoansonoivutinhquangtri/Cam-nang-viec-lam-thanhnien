@@ -3,3 +3,49 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Chuyển hướng vĩnh viễn (301) mọi truy cập qua tên miền mặc định *.netlify.app
+# về tên miền chính thức, để Google chỉ lập chỉ mục https://camnangvieclamdanhchothanhnien.io.vn
+# (các bản xem trước deploy-preview-* không bị ảnh hưởng).
+[[redirects]]
+  from = "https://camnangvieclamdanhchothanhnien.netlify.app/*"
+  to = "https://camnangvieclamdanhchothanhnien.io.vn/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://camnangvieclamdanhchothanhnien.netlify.app/*"
+  to = "https://camnangvieclamdanhchothanhnien.io.vn/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://main--camnangvieclamdanhchothanhnien.netlify.app/*"
+  to = "https://camnangvieclamdanhchothanhnien.io.vn/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://main--camnangvieclamdanhchothanhnien.netlify.app/*"
+  to = "https://camnangvieclamdanhchothanhnien.io.vn/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.camnangvieclamdanhchothanhnien.io.vn/*"
+  to = "https://camnangvieclamdanhchothanhnien.io.vn/:splat"
+  status = 301
+  force = true
+
+# Service worker và manifest của ứng dụng cài lên màn hình chính: luôn lấy bản mới nhất
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
